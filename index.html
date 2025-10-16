@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html manifest="manifest.appcache"></html>
+<html>
+    <head>
+        <title>Physics Simulator App</title>
+        <script src = "app.js"></script>
+        <link rel= "stylesheet" href= "https://code.jquery.com/mobile/1.3.1/jquery.mobile-1.3.1.min.css"/>
+        <link rel="stylesheet" href= "https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" />
+        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+        <script src="https://code.jquery.com/mobile/1.3.1/jquery.mobile-1.3.1.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/RGraph/6.18/RGraph.common.core.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/RGraph/6.18/RGraph.gauge.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/RGraph/6.18/RGraph.line.min.js"></script>
+        <meta name = "viewport"
+        content = "width = device-width, initial-scale = 1.0">
+    </head>
+    <body onload="initialize()">
+        <div data-role="page" id = "pageData">
+            <div data-role="header">
+            <a href="#pageGraph" data-role="button" data-icon="bars" class="menu-btn" data-iconpos="left">Graph</a>
+            <h1>Enter Data</h1>
+            </div>
+            <div data-role = "content">
+                <p>Angle:</p>
+                <input type='number' name = 'angle' id = 'angle'
+                min = '0' max = '90' placeholder = 'In Degrees'>
+                <p>Velocity:</p>
+                <input type = 'number' name = 'velocity'
+                id = 'velocity' min = '0' max = '299792458'
+                placeholder = 'In metres/second'>
+                <br/>
+                <button onclick='update();'>Calculate!
+                <br/>
+                </div>
+        </div>
+
+
+    <div data-role= "page" id="pageGraph" class="test">
+    <div data-role= "header">
+    <a href="#pageData" data-role="button" data-icon="bars" data-iconpos= "left">New Calculation</a>
+    <h1 >Graph</h1>
+    </div>
+    <div class="panel panel-success">
+    <div class= "panel-heading">
+    <h3 class="panel-title">Time vs Height</h3>
+    </div>
+    <div class= "panel-body">
+    <canvas id="GraphCanvas" width="500" height="500" style="border: 1px solid #000000;"></canvas>
+    </div>
+    </div>
+    </div>
+    </body>
+</html>
